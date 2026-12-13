@@ -4,6 +4,7 @@
 Секреты и адреса читаются из .env (пример — в .env.template).
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 import environ
@@ -31,6 +32,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # сторонние приложения
+    "rest_framework",
     # локальные приложения
     "users",
 ]
@@ -107,6 +110,26 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Кастомная модель пользователя: логин по email + telegram_id
 AUTH_USER_MODEL = "users.User"
+
+
+# Django REST Framework
+REST_FRAMEWORK = {
+    # Все эндпоинты по умолчанию закрыты авторизацией по JWT.
+    # Открыты только регистрация и получение/обновление токенов —
+    # у этих контроллеров права заданы явно.
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+    "DEFAULT_PERMISSION_CLASSES": (
+        "rest_framework.permissions.IsAuthenticated",
+    ),
+}
+
+# JWT: время жизни токенов
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+}
 
 
 # Интернационализация
