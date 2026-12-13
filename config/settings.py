@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "rest_framework",
     # локальные приложения
     "users",
+    "habits",
 ]
 
 MIDDLEWARE = [
