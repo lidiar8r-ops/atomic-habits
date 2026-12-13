@@ -31,6 +31,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # локальные приложения
+    "users",
 ]
 
 MIDDLEWARE = [
@@ -102,6 +104,9 @@ AUTH_PASSWORD_VALIDATORS = [
         ),
     },
 ]
+
+# Кастомная модель пользователя: логин по email + telegram_id
+AUTH_USER_MODEL = "users.User"
 
 
 # Интернационализация
