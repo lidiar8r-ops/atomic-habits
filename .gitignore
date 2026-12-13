@@ -1,0 +1,28 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Django
+db.sqlite3
+*.log
+
+# Переменные окружения с секретами
+.env
+
+# Тесты и покрытие
+.coverage
+htmlcov/
+coverage-report.txt
+
+# IDE и временные файлы
+.idea/
+.vscode/
+tmp/
+
+# Celery beat: база планировщика
+celerybeat-schedule*
