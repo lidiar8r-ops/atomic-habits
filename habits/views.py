@@ -1,5 +1,6 @@
 """Контроллеры приложения habits."""
 
+from drf_spectacular.utils import extend_schema
 from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -20,6 +21,9 @@ class HabitViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         queryset = Habit.objects.select_related("user", "linked_habit")
+        # Запросы генератора схемы не имеют пользователя
+        if getattr(self, "swagger_fake_view", False):
+            return queryset.none()
         if self.action == "public":
             # Чужие публичные привычки — только для чтения
             return queryset.filter(is_public=True)
@@ -28,6 +32,14 @@ class HabitViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
 
+    @extend_schema(
+        summary="Список публичных привычек",
+        description=(
+            "Возвращает публичные привычки всех пользователей. "
+            "Редактировать и удалять их нельзя."
+        ),
+        responses=HabitSerializer(many=True),
+    )
     @action(
         detail=False,
         methods=("get",),

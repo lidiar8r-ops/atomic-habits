@@ -25,6 +25,15 @@ SECRET_KEY = env(
 DEBUG = env.bool("DEBUG", default=False)
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 
+# Домены фронтенда, которым разрешены cross-origin запросы (CORS)
+CORS_ALLOWED_ORIGINS = env.list(
+    "CORS_ALLOWED_ORIGINS",
+    default=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+)
+
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -34,7 +43,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # сторонние приложения
+    "corsheaders",
     "rest_framework",
+    "drf_spectacular",
     # локальные приложения
     "users",
     "habits",
@@ -42,6 +53,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # CorsMiddleware — как можно выше в списке
+    "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -128,6 +141,21 @@ REST_FRAMEWORK = {
     # Пагинация: limit/offset/count/results, по 5 привычек на страницу
     "DEFAULT_PAGINATION_CLASS": "habits.pagination.HabitPagination",
     "PAGE_SIZE": 5,
+    # Схема OpenAPI генерируется drf-spectacular
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+# Документация API (drf-spectacular)
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Atomic Habits API",
+    "DESCRIPTION": (
+        "API трекера полезных привычек: регистрация и JWT-авторизация, "
+        "CRUD привычек, публичные привычки и Telegram-напоминания "
+        "по расписанию через Celery."
+    ),
+    "VERSION": "1.0.0",
+    # Сама схема (/api/schema/) не показывается в списке эндпоинтов
+    "SERVE_INCLUDE_SCHEMA": False,
 }
 
 # JWT: время жизни токенов
