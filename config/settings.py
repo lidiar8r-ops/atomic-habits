@@ -124,6 +124,9 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": (
         "rest_framework.permissions.IsAuthenticated",
     ),
+    # Пагинация: limit/offset/count/results, по 5 привычек на страницу
+    "DEFAULT_PAGINATION_CLASS": "habits.pagination.HabitPagination",
+    "PAGE_SIZE": 5,
 }
 
 # JWT: время жизни токенов
