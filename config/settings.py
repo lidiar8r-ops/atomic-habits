@@ -8,6 +8,7 @@ from datetime import timedelta
 from pathlib import Path
 
 import environ
+from celery.schedules import crontab
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -143,3 +144,38 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "static/"
+
+
+# Celery: фоновые и периодические задачи
+# https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html
+
+# Брокер сообщений и хранилище результатов — Redis из .env
+CELERY_BROKER_URL = env(
+    "CELERY_BROKER_URL", default="redis://localhost:6379/0"
+)
+CELERY_RESULT_BACKEND = env(
+    "CELERY_RESULT_BACKEND", default="redis://localhost:6379/1"
+)
+
+# Таймзона Celery совпадает с TIME_ZONE приложения,
+# иначе задачи beat запускаются не в то время.
+CELERY_TIMEZONE = TIME_ZONE
+
+# Выполнять задачи синхронно, без брокера: удобно для тестов и локальной
+# проверки без Redis (CELERY_TASK_ALWAYS_EAGER=True в .env)
+CELERY_TASK_ALWAYS_EAGER = env.bool(
+    "CELERY_TASK_ALWAYS_EAGER", default=False
+)
+
+# Расписание периодических задач (celery-beat)
+CELERY_BEAT_SCHEDULE = {
+    "send-habit-reminders": {
+        "task": "habits.tasks.send_habit_reminders",
+        # Каждую минуту: задача выбирает привычки на текущую минуту
+        "schedule": crontab(minute="*"),
+    },
+}
+
+
+# Telegram Bot API
+TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN", default="")
