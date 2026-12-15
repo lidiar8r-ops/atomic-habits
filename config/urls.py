@@ -2,6 +2,7 @@
 
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import RedirectView
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
@@ -11,6 +12,8 @@ from rest_framework.permissions import AllowAny
 
 # Документация API открыта без авторизации — она нужна фронтенду
 urlpatterns = [
+    # Корень ведёт на документацию API
+    path("", RedirectView.as_view(url="/api/docs/", permanent=False)),
     path("admin/", admin.site.urls),
     path("api/", include("users.urls")),
     path("api/", include("habits.urls")),
