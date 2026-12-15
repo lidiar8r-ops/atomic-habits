@@ -1,2 +1,19 @@
 Django==6.1.4
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
 django-environ==0.14.0
+drf-spectacular==0.30.0
+django-cors-headers==4.9.0
+
+# фоновые и периодические задачи
+celery==5.7.0
+redis==8.2.0
+# нужен redis-транспорту kombu для проверки версий
+packaging==26.4
+
+# Telegram: бот и запросы к Bot API
+aiogram==3.34.0
+requests==2.34.2
+
+# тесты и отчёт покрытия
+coverage==7.18.0
